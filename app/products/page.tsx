@@ -6,7 +6,7 @@ import { products, type Product } from '@/mock/products';
 
 type SortOption = '신상품순' | '인기순' | '가격순' | '기본';
 
-const SORT_FILTERS: SortOption[] = ['카테고리' as SortOption, '가격순', '인기순', '신상품순'];
+const SORT_FILTERS: SortOption[] = ['가격순', '인기순', '신상품순'];
 
 const CATEGORY_FILTERS = [
   '전체',
@@ -80,26 +80,26 @@ export default function ProductsPage() {
       {/* Top filters */}
       <section className="space-y-3">
         <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1.5">
+          {/* 카테고리 필터 버튼 (동작 X, 레이블용) */}
+          <button
+            type="button"
+            className="whitespace-nowrap rounded-full border border-holssi-soft bg-white px-3.5 py-2 text-xs text-holssi-text/80"
+          >
+            카테고리
+          </button>
           {SORT_FILTERS.map((option) => {
-            const isCategoryChip = option === '카테고리';
-            const isActive = !isCategoryChip && selectedSort === option;
+            const isActive = selectedSort === option;
 
             return (
               <button
                 key={option}
                 type="button"
                 className={`whitespace-nowrap rounded-full border px-3.5 py-2 text-xs transition-all ${
-                  isCategoryChip
-                    ? 'border-holssi-soft bg-white text-holssi-text/80'
-                    : isActive
+                  isActive
                     ? 'border-holssi-pink bg-holssi-pink text-white shadow-soft'
                     : 'border-rose-100 bg-white text-holssi-text/65 hover:border-holssi-pink/50'
                 }`}
-                onClick={() => {
-                  if (!isCategoryChip) {
-                    setSelectedSort(option);
-                  }
-                }}
+                onClick={() => setSelectedSort(option)}
               >
                 {option}
               </button>
